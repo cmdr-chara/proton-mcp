@@ -9,103 +9,198 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #171522;
-      --muted: #625f70;
-      --accent: #603ae8;
-      --surface: white;
-      --page: #f7f6fb;
-      --line: #e7e5ee;
-      --track: #aaa8b5;
-      font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ink: #372580;
+      --muted: #52627c;
+      --accent: #623fee;
+      --primary: #6d4aff;
+      --surface: #fff;
+      --page: #f7f5ff;
+      --line: #cfdaea;
+      --mist: #c4b4ff;
+      --blush: #edc9de;
+      --ice: #ded7ff;
+      font: 16px/1.625 Inter, system-ui, sans-serif;
       color: var(--ink);
       background: var(--surface);
     }
     :root.dark {
       color-scheme: dark;
-      --ink: #f5f3ff;
-      --muted: #b4b0c8;
-      --accent: #b4a4ff;
-      --surface: #16141c;
-      --page: #1f1d27;
-      --line: #3d394e;
-      --track: #635e78;
+      --ink: #f2edff;
+      --muted: #bebad4;
+      --accent: #bbaaff;
+      --surface: #191729;
+      --page: #26223c;
+      --line: #524a71;
+      --mist: #452e95;
+      --blush: #652e5d;
+      --ice: #322658;
     }
     * { box-sizing: border-box }
     body, h1, h2, p, pre, dl, dd { margin: 0 }
     button, a, input { -webkit-tap-highlight-color: transparent }
-    button, input { cursor: pointer }
-    button, a { color: inherit; font: inherit; font-weight: 550 }
+    button, input, label { cursor: pointer }
+    button, a { color: inherit; font: inherit; font-weight: 600 }
     button { background: none; border: 0; padding: 0 }
     a { color: var(--accent); text-underline-offset: 3px }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    :focus-visible, .tile:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px }
     svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; flex: none }
+    [hidden] { display: none }
     .wrap { max-width: 1184px; padding-inline: 32px; margin: auto }
-    nav, nav a, .brand, .heading, .clients, .service, .always, .code-head, footer, button {
+    nav, .links, .brand, .actions, .action, .choices, .summary, .summary a, .code-head, .code-head button, footer {
       display: flex;
       align-items: center;
     }
-    header, .intro { border-bottom: 1px solid var(--line) }
-    nav { min-height: 72px; gap: 28px }
-    .brand { margin-right: auto; gap: 8px; font-size: 1.2rem; letter-spacing: -.03em }
-    #logo { stroke: none }
-    .brand svg { width: 32px; height: 32px }
-    .brand strong { font-size: 1.5rem; letter-spacing: -.055em; font-weight: 720 }
-    nav a { gap: 6px; color: inherit; font-size: .94rem; font-weight: 500; text-decoration: none }
-    nav a:hover, .clients button:hover { color: var(--accent) }
-    nav a svg { width: 18px; height: 18px }
-    #theme { padding: 9px; border: 1px solid var(--line); border-radius: 12px }
-    #theme:hover { background: var(--page) }
-    .dark .sun, :root:not(.dark) .moon { display: none }
+    nav {
+      position: relative;
+      z-index: 1;
+      min-height: 48px;
+      gap: 32px;
+      max-width: 1536px;
+      padding: 0 clamp(16px, 4.45vw, 64px);
+      margin: auto;
+      font-size: .875rem;
+      line-height: 22px;
+    }
+    nav a, .actions a { text-decoration: none }
+    .brand { gap: 5px; color: var(--accent); font-size: 1.125rem; letter-spacing: -.04em; font-weight: 500 }
+    .brand strong { font-size: 1.275rem; letter-spacing: -.06em; font-weight: 700 }
+    #logo { width: 23px; height: 23px; stroke: none }
+    .links { flex: 1; gap: 4px }
+    .links a { padding: 6px 16px; color: inherit; border-radius: 24px }
+    .links a:hover, #theme:hover { background: var(--page); color: var(--accent) }
+    #theme, #menu { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50% }
+    #theme { margin-left: auto }
+    .dark .sun, :root:not(.dark) .moon, #menu { display: none }
+    .links .repo { padding: 4px 14px; background: var(--primary); color: white; margin-left: 8px }
+    .links .repo:hover, .action.primary:hover { background: #512cd8; color: white }
 
-    .intro { background: linear-gradient(112deg, #fbfaff 10%, #eeebff 76%, #f1f5ff); overflow: clip }
-    .dark .intro { background: linear-gradient(112deg, #1e1b2b, #2c2250 76%, #20243d) }
-    .intro .wrap { position: relative; padding-top: 44px }
-    h1, h2 { font: 500 3.25rem/1.12 Optima, Palatino, Georgia, serif; letter-spacing: -.025em }
-    .lead { margin-top: 12px; color: var(--muted); font-size: 1.125rem }
-    .diagram { position: absolute; right: -32px; top: 0; width: 50%; height: 100%; pointer-events: none; stroke: none }
-    .clients { gap: 28px; margin-top: 28px }
-    .clients button {
-      justify-content: center;
+    .intro {
+      padding: 64px 16px 88px;
+      text-align: center;
+      overflow: clip;
+      position: relative;
+      isolation: isolate;
+    }
+    .intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      mask-image: linear-gradient(transparent, black 15% 72%, transparent);
+      background:
+        radial-gradient(ellipse 23% 87% at -5% 76%, var(--mist) 13%, transparent 100%),
+        radial-gradient(ellipse 17% 52% at 102% 67%, var(--blush), transparent 94%),
+        radial-gradient(ellipse 29% 68% at 103% 51%, var(--ice) 10%, transparent 100%);
+    }
+    h1, h2 {
+      font: 500 3.75rem/1.06 Optima, "Palatino Linotype", Palatino, Georgia, serif;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    h1 { max-width: 768px; margin: auto }
+    h2 { font-size: 2.625rem; line-height: 1.15 }
+    .lead { margin: 16px auto 0; text-wrap: balance }
+    .actions { margin-top: 28px; gap: 8px; justify-content: center }
+    .action { justify-content: center; min-height: 50px; padding: 10px 18px; border-radius: 40px; border: 2px solid var(--accent) }
+    .action:hover { background: var(--page) }
+    .action.primary { background: var(--primary); color: #fff; border-color: transparent }
+
+    .picker {
+      --size: 100px;
+      --gap: 20px;
+      display: grid;
+      justify-items: center;
+      gap: var(--gap);
+      margin: 32px auto 0;
+      padding-bottom: 64px;
+      position: relative;
+    }
+    .choices { gap: var(--gap); position: relative }
+    .choices::before, .choices::after, .picker::after, .picker::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+    .choices::before, .choices::after {
+      top: 0;
+      bottom: 0;
+      width: var(--size);
+      mask-image: linear-gradient(to right, black, transparent 74%);
+    }
+    .choices::before { right: calc(100% + var(--gap)); transform: scaleX(-1) }
+    .choices::after { left: calc(100% + var(--gap)) }
+    .clients::before, .clients::after { mask-image: linear-gradient(to right, black, transparent) }
+    .picker::after, .picker::before {
+      bottom: 0;
+      width: var(--size);
+      height: 44px;
+      mask-image: linear-gradient(black, transparent);
+    }
+    .picker::before { right: calc(50% + var(--gap) / 2) }
+    .picker::after { left: calc(50% + var(--gap) / 2) }
+    .tile {
+      width: var(--size);
+      min-height: var(--size);
       padding: 12px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 7px;
       color: var(--muted);
-      font-weight: 500;
-      border-bottom: 3px solid transparent;
+      background: var(--surface);
+      font-size: .8125rem;
+      line-height: 1.2;
+      font-weight: 450;
     }
-    .clients [aria-pressed=true] { color: var(--accent); border-color: currentColor }
-    .workspace { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: start; padding-top: 40px }
-    h2 { font-size: 1.875rem; letter-spacing: -.015em }
-    .heading { justify-content: space-between; margin-bottom: 12px }
-    .heading a { display: flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 500; text-decoration: none; padding: 8px 0 }
-    .heading a:hover { text-decoration: underline }
-    .heading svg { width: 16px; height: 16px }
-    .service { gap: 16px; padding-block: 20px; min-height: 88px }
-    .service + .service { border-top: 1px solid var(--line); cursor: pointer }
-    .service span { flex: 1 }
-    strong { font-weight: 600 }
-    .service strong { font-size: 1.0625rem }
-    small { display: block; color: var(--muted); font-size: .925rem; margin-top: 3px }
-    .service > svg { width: 40px; height: 40px; stroke: none }
-    .always { gap: 5px; color: var(--accent); font-weight: 500; font-size: .875rem }
-    .always svg { width: 16px; height: 16px }
-    .service:has(input:checked) strong { color: var(--accent) }
-    input[type=checkbox] {
-      appearance: none;
-      width: 42px;
-      height: 24px;
-      border-radius: 30px;
-      background: var(--track);
-      margin: 0;
-      padding: 3px;
-      flex: none;
+    .tile svg { width: 34px; height: 34px; stroke: none }
+    .tile input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0 }
+    .tile:is(label, button):hover { border-color: var(--accent); color: var(--accent) }
+    .tile[aria-pressed="true"], .tile:has(:checked) {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 .5px var(--accent);
+      font-weight: 600;
     }
-    input:checked { background: #6d4aff }
-    input::before { display: block; content: ""; width: 18px; height: 18px; background: white; border-radius: 50%; box-shadow: 0 1px 4px #34206133 }
-    input:checked::before { transform: translateX(18px) }
+    .tile:is([aria-pressed="true"], :has(:checked))::after, .fixed::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      transform: rotate(-45deg);
+    }
+    .summary { margin: 28px auto 0; gap: 12px; justify-content: center; font-size: .9rem }
+    .summary a { flex: none; gap: 6px; text-decoration: none }
+    .summary a:hover { text-decoration: underline }
+    .summary svg { width: 16px; height: 16px }
+    .summary span { padding-left: 12px; border-left: 1px solid var(--line) }
     @media (prefers-reduced-motion: no-preference) {
-      input::before { transition: transform .18s ease }
-      input, button { transition: background .18s ease }
+      html { scroll-behavior: smooth }
+      .tile, .action { transition: transform .18s, border-color .18s, background .18s }
+      .tile:is(button, label):hover { transform: translateY(-3px) }
     }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+      gap: 6%;
+      align-items: start;
+      padding-block: 56px;
+    }
+    #configuration, #tools { scroll-margin-top: 20px }
+    .instructions p { margin-top: 16px }
+    .instructions > a { display: inline-block; margin-top: 20px }
+    #hint, #requirements { overflow-wrap: anywhere }
+    #requirements { color: var(--muted); font-size: .94rem }
+    #requirements code { color: var(--ink) }
     .code {
       background: #181722;
       color: #eae9f5;
@@ -160,63 +255,53 @@
     }
     .key { color: #c8baff }
     .value { color: #ffa9d5 }
-    .guidance { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; color: var(--muted); font-size: .94rem }
-    .guidance svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent) }
-    #hint, #requirements { overflow-wrap: anywhere }
-    #requirements { border-left: 2px solid var(--accent); padding-left: 16px; color: var(--muted); font-size: .94rem }
-    #requirements p { margin-top: 12px }
-    #requirements code { color: var(--ink) }
-    #tools { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 32px; scroll-margin-top: 16px }
-    h2 { font-size: 1.8rem }
-    dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; padding: 24px 0 52px }
+    #tools { border-top: 1px solid var(--line); padding-top: 48px }
+    dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 28px 0 56px }
     dl div { padding: 16px 20px; background: var(--page); border-radius: 12px }
     dt { color: var(--accent) }
     dt code { font-weight: 600 }
-    dd { color: var(--muted); margin-top: 4px; font-size: .95rem }
-    footer { border-top: 1px solid var(--line); justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: .9rem }
+    dd { color: var(--muted); margin-top: 4px }
+    footer { border-top: 1px solid var(--line); justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: .875rem }
     footer.wrap { padding-block: 24px }
-    [hidden] { display: none }
-    @media (max-width: 1050px) {
-      .workspace { gap: 32px }
-      .service { gap: 12px }
-      .diagram { width: 46%; right: 0 }
-      h1 { font-size: 2.75rem }
-      .lead { font-size: 1.05rem }
+    @media (max-width: 900px) {
+      nav { padding-inline: 16px; justify-content: space-between }
+      #menu { display: grid; border-radius: 8px }
+      #menu svg { width: 28px; height: 28px; stroke-width: 1.6 }
+      #menu[aria-expanded=true] .open, #menu[aria-expanded=false] .close { display: none }
+      .links {
+        position: absolute;
+        inset: 100% 0 auto;
+        background: var(--surface);
+        box-shadow: 0 12px 20px #18085812;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 16px 20px;
+      }
+      #menu[aria-expanded=true] + .links { display: flex }
+      .links a { padding: 10px 12px }
+      #theme, .links .repo { margin: 0 }
+      .links .repo { text-align: center }
+      .workspace { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 40px }
+      h1 { font-size: 3rem }
+      h2 { font-size: 2.125rem }
+      .intro { padding-block: 48px }
+      .picker { --size: 90px; --gap: 16px }
     }
-    @media (max-width: 860px) {
-      .wrap { padding-inline: 24px }
-      .workspace, dl { grid-template-columns: minmax(0,1fr) }
-      .workspace { padding-top: 28px; gap: 20px }
-      .diagram { width: 40%; top: -16px }
-      .intro .wrap { padding-top: 32px }
-      h1 { font-size: 2.5rem }
-      .lead { font-size: 1rem }
-      .clients { margin-top: 20px; gap: 16px }
-      nav { min-height: 64px; gap: 16px }
-      .service { min-height: 76px; padding-block: 14px }
-      .service > svg { width: 36px; height: 36px }
-      .heading { margin-bottom: 4px }
-      #tools { margin-top: 32px }
-    }
-    @media (max-width: 700px) {
-      .diagram { display: none }
-      .intro .wrap { padding-top: 24px }
+    @media (max-width: 600px) {
       .wrap { padding-inline: 16px }
-      h1 { font-size: clamp(1.875rem, 9vw, 2.5rem) }
-      h2 { font-size: 1.625rem }
-      .lead { margin-top: 8px; text-wrap: balance }
-      .clients { justify-content: space-between; gap: 0; margin-top: 12px }
-      .clients button { font-size: .9rem; gap: 6px; padding: 12px 2px }
-      .clients svg { width: 16px; height: 16px }
-      .workspace { padding-top: 16px; gap: 12px }
-      .service small, .always, .heading a { font-size: .86rem }
-      .service strong { font-size: 1rem }
-      .service > svg { width: 32px; height: 32px }
-      .always svg { display: none }
-      nav a:first-of-type { display: none }
-      .brand { gap: 5px; font-size: 1.05rem }
-      .brand strong { font-size: 1.375rem }
-      .brand svg { width: 28px; height: 28px }
+      .intro { padding: 32px 16px 40px }
+      .intro::before { display: none }
+      h1 { font-size: 2.25rem; line-height: 1.11 }
+      .lead { margin-top: 8px }
+      .actions { flex-direction: column; margin-top: 12px }
+      .action { width: 100%; max-width: 380px }
+      .picker { --gap: clamp(8px, 3.2vw, 16px); --size: clamp(64px, 19vw, 84px); margin-top: 22px; padding-bottom: 56px }
+      .tile { font-size: clamp(.625rem, 2.9vw, .75rem); padding: 10px 2px; gap: 6px }
+      .tile svg { width: 26px; height: 26px }
+      .summary { margin-top: 12px; flex-direction: column; gap: 6px; min-height: 78px; justify-content: flex-start }
+      .summary span { padding-left: 0; border: 0 }
+      .workspace { border-top: 1px solid var(--line); padding-block: 32px }
       .code-head { padding: 10px 12px; gap: 6px }
       .code-head button { height: 40px }
       #copy { padding-inline: 12px }
@@ -224,18 +309,17 @@
       pre { font-size: .8rem; padding: 16px 12px }
       .line { margin-left: 0 }
       .line::before { display: none }
-      dl { gap: 12px; padding: 16px 0 32px }
+      #tools { padding-top: 32px }
+      dl { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 0 32px }
     }
     @media (max-width: 375px) {
-      nav a span, .clients svg, .code-head > svg, #copy svg { display: none }
-      .service { gap: 8px }
-      .clients button { padding-inline: 6px }
+      .code-head > svg, #copy svg { display: none }
     }
   </style>
 </head>
 <body>
   <header>
-    <nav class="wrap" aria-label="Project">
+    <nav aria-label="Project">
       <div class="brand">
         <svg id="logo" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
@@ -257,115 +341,44 @@
         </svg>
         <span><strong>Proton</strong> MCP</span>
       </div>
-      <a href="https://developer.proton.me/" target="_blank" rel="noreferrer">
-        Proton docs
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
-      </a>
-      <a href="https://github.com/cmdr-chara/proton-mcp" target="_blank" rel="noreferrer" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-        <span>GitHub</span>
-      </a>
-      <button id="theme" aria-label="Dark mode" aria-pressed="false">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Navigation menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="open" d="M1 4h22M1 12h22M1 20h22"/>
+          <path class="close" d="M4 4l16 16M4 20 20 4"/>
+        </svg>
       </button>
+      <div class="links" id="links">
+        <a href="#services">Services</a>
+        <a href="#configuration">Configuration</a>
+        <a href="#tools">Tools</a>
+        <a href="https://developer.proton.me/" target="_blank" rel="noreferrer">Proton docs</a>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+        </button>
+        <a class="repo" href="https://github.com/cmdr-chara/proton-mcp" target="_blank" rel="noreferrer">View on GitHub</a>
+      </div>
     </nav>
   </header>
   <main>
-    <div class="intro">
-      <div class="wrap">
-        <h1>Set up Proton MCP</h1>
-        <p class="lead">Choose your client and the services it can access.</p>
-        <svg class="diagram" viewBox="0 0 560 224" aria-hidden="true">
-          <defs>
-            <linearGradient id="edge">
-              <stop stop-color="#b9aaff"/><stop offset=".48" stop-color="#7952f8"/>
-              <stop offset=".52" stop-color="#5732da"/><stop offset="1" stop-color="#9786fe"/>
-            </linearGradient>
-            <linearGradient id="glass" x2=".3" y2="1">
-              <stop stop-color="white"/><stop offset="1" stop-color="#e8e5ff"/>
-            </linearGradient>
-            <linearGradient id="wire">
-              <stop stop-color="#9f85ff" stop-opacity="0"/><stop offset=".5" stop-color="#8263f9"/>
-              <stop offset="1" stop-color="#9f85ff" stop-opacity="0"/>
-            </linearGradient>
-            <path id="tile" d="M-74-10-18-40Q0-50 18-40L74-10Q92 0 74 10L18 40Q0 50-18 40L-74 10Q-92 0-74-10Z"/>
-            <g id="chip">
-              <use href="#tile" fill="url(#edge)" y="10"/>
-              <path d="M-83 0v10H83V0Z" fill="url(#edge)"/>
-              <use href="#tile" fill="url(#glass)" stroke="white"/>
-            </g>
-            <pattern id="mesh" width="80" height="44" patternUnits="userSpaceOnUse">
-              <path d="M0 0 80 44M80 0 0 44" stroke="#9680eb" stroke-opacity=".18" stroke-width=".8"/>
-            </pattern>
-            <radialGradient id="fade"><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-            <mask id="meshMask"><rect width="560" height="224" fill="url(#fade)"/></mask>
-          </defs>
-          <rect width="560" height="224" fill="url(#mesh)" mask="url(#meshMask)"/>
-          <g stroke="url(#wire)" stroke-width="2">
-            <path d="M0 64 132 137Q144 144 156 137L273 73Q285 66 297 73L416 138Q428 145 440 138L560 72"/>
-            <path d="M20 186 156 111Q168 104 180 111L296 175Q308 182 320 175L436 111Q448 104 460 111L560 166"/>
-            <path d="M100 10 400 175M174 174 474 9" stroke-dasharray="3 6"/>
-          </g>
-          <g fill="#8762ff" stroke="#f6f4ff" stroke-width="2">
-            <circle cx="194" cy="116" r="5"/><circle cx="379" cy="118" r="5"/>
-            <circle cx="308" cy="178" r="5"/><circle cx="202" cy="66" r="4"/><circle cx="417" cy="40" r="4"/>
-          </g>
-          <g transform="translate(286 91)">
-            <use href="#tile" y="35" fill="#8661ff" opacity=".16"/>
-            <use href="#chip" y="20"/>
-            <use href="#chip" y="10"/>
-            <use href="#chip"/>
-            <use href="#logo" width="64" height="64" x="-32" y="-32" transform="matrix(1 .52 -1 .52 0 -2)"/>
-          </g>
-          <g transform="translate(134 128) scale(.54)">
-            <use href="#chip"/>
-            <path d="m-17-17-18 17 18 17m34-34 18 17-18 17M7-23-7 23" transform="matrix(1 .52 -1 .52 0 0)" stroke="#7750fa" stroke-width="6"/>
-          </g>
-          <g transform="translate(439 128) scale(.54)">
-            <use href="#chip"/>
-            <path d="M-27-18-8 0l-19 18M0 18h28" transform="matrix(1 .52 -1 .52 0 0)" stroke="#7750fa" stroke-width="6"/>
-          </g>
-        </svg>
-        <div class="clients" role="group" aria-label="Client format">
-          <button data-client="json" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H8q-2 0-2 2v4q0 3-3 3 3 0 3 3v4q0 2 2 2h1M15 3h1q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-1"/></svg>
-            MCP JSON
-          </button>
-          <button data-client="lumo" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 4 3q4-1 8 0l4-3v6c5 14-21 14-16 0Z"/><path d="M9 12v2m6-2v2"/></svg>
-            Lumo Code
-          </button>
-          <button data-client="codex" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>
-            Codex
-          </button>
-        </div>
+    <section class="intro">
+      <h1>Connect your AI assistant to Proton with MCP</h1>
+      <p class="lead">Select your Proton services and choose an MCP client below.</p>
+      <div class="actions">
+        <a class="action primary" href="#configuration">View configuration</a>
+        <a class="action" href="#tools">See tools</a>
       </div>
-    </div>
-    <div class="wrap">
-      <div class="workspace">
-        <section>
-          <div class="heading">
-            <h2>Services</h2>
-            <a href="#tools">
-              <output id="count" aria-live="polite"></output>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
-            </a>
-          </div>
-          <div class="service">
+      <div class="picker" id="services">
+        <div class="choices" role="group" aria-label="Proton services">
+          <div class="tile fixed" title="Search public guides and API references. Always included.">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <linearGradient id="book" x2="0" y2="1"><stop stop-color="#84d5ff"/><stop offset="1" stop-color="#6242f5"/></linearGradient>
               <path fill="url(#book)" d="M1 5q6-2 11 1 5-3 11-1v15q-6-2-11 1-5-3-11-1Z"/>
               <path stroke="#fff" stroke-opacity=".8" stroke-width="1" d="M12 6v15M4 9h5m-5 3h4m7-3h5m-5 3h4"/>
             </svg>
-            <span><strong>Developer docs</strong><small>Search public guides and API references.</small></span>
-            <b class="always">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-              Always on
-            </b>
+            Dev docs
           </div>
-          <label class="service">
+          <label class="tile" title="Lumo chat sends messages to Proton and uses API credits.">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <linearGradient id="cat" x2=".5" y2="1"><stop stop-color="#af95ff"/><stop offset=".7" stop-color="#6d48ff"/><stop offset="1" stop-color="#5428ea"/></linearGradient>
               <path fill="url(#cat)" d="M3 3 8 6q4-1 8 0l5-3v7c5 14-23 14-18 0Z"/>
@@ -373,56 +386,93 @@
               <circle cx="9" cy="13" r="1.5" fill="#271956"/><circle cx="15" cy="13" r="1.5" fill="#271956"/>
               <circle cx="12" cy="20" r="1.5" fill="#ffa42c"/>
             </svg>
-            <span><strong>Lumo API</strong><small>List models and chat with API credits.</small></span>
             <input type="checkbox" role="switch" id="lumo">
+            Lumo API
           </label>
-          <label class="service">
+          <label class="tile" title="Drive shares file and folder metadata from your account.">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <linearGradient id="folder" x2="1" y2="1"><stop stop-color="#f17ade"/><stop offset="1" stop-color="#5125e9"/></linearGradient>
               <linearGradient id="front" x2=".8" y2="1"><stop stop-color="#ffa8eb"/><stop offset="1" stop-color="#b152ff"/></linearGradient>
               <path fill="url(#folder)" d="M1 6a2 2 0 0 1 2-2h6l3 3h9q2 0 2 2v10q0 2-2 2H3q-2 0-2-2Z"/>
               <path fill="url(#front)" d="M1 7h7l3 3h8v11H3q-2 0-2-2Z"/>
             </svg>
-            <span><strong>Proton Drive</strong><small>Read file and folder metadata.</small></span>
             <input type="checkbox" role="switch" id="drive">
+            Drive
           </label>
-          <label class="service">
+          <label class="tile" title="Pass lists titles and folders from one vault.">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <linearGradient id="diamond" x2=".9" y2=".85"><stop stop-color="#6147fa"/><stop offset=".5" stop-color="#ae74ef"/><stop offset="1" stop-color="#ffd095"/></linearGradient>
               <rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(45 12 12)" fill="url(#diamond)"/>
               <path fill="#fff" opacity=".3" d="m9 2 10 10q1 1 0 2l-7 10 11-10q2-2 0-4l-9-9q-2-2-5 1"/>
             </svg>
-            <span><strong>Proton Pass</strong><small>List item titles and folders in one vault.</small></span>
             <input type="checkbox" role="switch" id="pass">
+            Pass
           </label>
-        </section>
-        <section aria-label="Client configuration">
-          <div class="code">
-            <div class="code-head">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v7h7M8 13h8m-8 4h5"/></svg>
-              <code id="filename"></code>
-              <button id="download" aria-label="Download config" title="Download config">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-              </button>
-              <button id="copy">
-                <svg class="sheets" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8q0 2 2 2"/></svg>
-                <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
-                <span aria-live="polite">Copy</span>
-              </button>
-            </div>
-            <pre id="preview" tabindex="0" aria-label="Generated configuration"></pre>
-          </div>
-          <div class="guidance">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
-            <p id="hint"></p>
-          </div>
+        </div>
+        <div class="choices clients" role="group" aria-label="MCP client">
+          <button class="tile" data-client="json" aria-pressed="true">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <linearGradient id="json" x2=".6" y2="1"><stop stop-color="#58dbec"/><stop offset="1" stop-color="#3780fa"/></linearGradient>
+              <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#json)"/>
+              <path stroke="white" d="M13 8q-3 0-3 3v2q0 3-3 3 3 0 3 3v2q0 3 3 3M19 8q3 0 3 3v2q0 3 3 3-3 0-3 3v2q0 3-3 3"/>
+            </svg>
+            MCP JSON
+          </button>
+          <button class="tile" data-client="lumo" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <linearGradient id="terminal" x2=".4" y2="1"><stop stop-color="#b09aff"/><stop offset="1" stop-color="#4525cc"/></linearGradient>
+              <path fill="url(#terminal)" d="M3 2l8 5h10l8-5v21q0 6-6 6H9q-6 0-6-6Z"/>
+              <path stroke="white" stroke-width="2.5" d="m9 13 4 4-4 4m8 0h6"/>
+            </svg>
+            Lumo Code
+          </button>
+          <button class="tile" data-client="codex" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <linearGradient id="cloud" x2=".5" y2="1"><stop stop-color="#5ce8ff"/><stop offset="1" stop-color="#0c66fa"/></linearGradient>
+              <path fill="url(#cloud)" d="M8 27a7 7 0 0 1-2-14 10 10 0 0 1 20 0 7 7 0 0 1-2 14Z"/>
+              <path stroke="white" stroke-width="2.5" d="m10 13 4 4-4 4m8 0h5"/>
+            </svg>
+            Codex
+          </button>
+        </div>
+      </div>
+      <div class="summary">
+        <a href="#tools">
+          <output id="count" aria-live="polite"></output>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+        </a>
+        <span id="detail">Developer docs are always included.</span>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="workspace" id="configuration" aria-label="Client configuration">
+        <div class="instructions">
+          <h2>Set up Proton MCP</h2>
+          <p>Install Node.js 22.12 or later with npm.</p>
+          <p id="hint"></p>
           <div id="requirements" aria-live="polite">
             <p data-service="lumo">Set <code>LUMO_API_KEY</code> with your <a href="https://developer.proton.me/lumo-api/guides/get-started" target="_blank" rel="noreferrer">Lumo API key</a>.</p>
             <p data-service="drive">Install the <a href="https://developer.proton.me/drive-cli/guides/get-started" target="_blank" rel="noreferrer">Drive CLI</a> and run <code>proton-drive auth login</code>.</p>
             <p data-service="pass">Sign in to <a href="https://developer.proton.me/pass-cli/guides/ai-agents" target="_blank" rel="noreferrer">Pass CLI</a> and set <code>PROTON_MCP_PASS_SHARE_ID</code> to a share ID from <code>pass-cli vault list</code>.</p>
           </div>
-        </section>
-      </div>
+          <a href="#services">Change services or client</a>
+        </div>
+        <div class="code">
+          <div class="code-head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v7h7M8 13h8m-8 4h5"/></svg>
+            <code id="filename"></code>
+            <button id="download" aria-label="Download config" title="Download config">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
+            </button>
+            <button id="copy">
+              <svg class="sheets" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8q0 2 2 2"/></svg>
+              <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+              <span aria-live="polite">Copy</span>
+            </button>
+          </div>
+          <pre id="preview" tabindex="0" aria-label="Generated configuration"></pre>
+        </div>
+      </section>
       <section id="tools">
         <h2>Included tools</h2>
         <dl>
@@ -441,6 +491,36 @@
 
   <script>
     const byId = id => document.getElementById(id);
+    const menu = byId("menu");
+    menu.addEventListener("click", () => {
+      const open = menu.getAttribute("aria-expanded") === "true";
+      menu.setAttribute("aria-expanded", !open);
+    });
+    document.addEventListener("click", event => {
+      if (!event.target.closest("#menu, #theme")) menu.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.setAttribute("aria-expanded", "false");
+        menu.focus();
+      }
+    });
+
+    const detail = byId("detail");
+    const defaultDetail = detail.textContent;
+    for (const tile of document.querySelectorAll(".tile[title]")) {
+      const description = tile.title;
+      tile.removeAttribute("title");
+      const input = tile.querySelector("input");
+      if (input) input.setAttribute("aria-description", description);
+      const show = () => { detail.textContent = description; };
+      const reset = () => { detail.textContent = defaultDetail; };
+      tile.addEventListener("pointerenter", show);
+      tile.addEventListener("pointerleave", reset);
+      tile.addEventListener("focusin", show);
+      tile.addEventListener("focusout", reset);
+    }
+
     const clients = document.querySelectorAll("[data-client]");
     const preview = byId("preview");
     const copyButton = byId("copy");
