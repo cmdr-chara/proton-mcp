@@ -1,16 +1,21 @@
-[![Proton MCP · Developer docs, Lumo, Drive and Pass](assets/banner.png)](#quick-start)
+[![Proton developer docs for AI agents. Search guides and read code examples in Lumo Code, Codex and other MCP clients.](assets/banner.png)](#quick-start)
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="setup.html">Configurator</a> ·
-  <a href="#tools">Tools</a> ·
-  <a href="#account-integrations">Account integrations</a> ·
-  <a href="#run-from-source">Development</a>
+<p>
+  <a href="#lumo-code"><img src="assets/setup-lumo.png" height="32" alt="Set up Lumo Code"></a>
+  <a href="#codex"><img src="assets/setup-codex.png" height="32" alt="Set up Codex"></a>
+  <a href="#mcp-json"><img src="assets/setup-json.png" height="32" alt="Set up MCP JSON"></a>
+  <a href="#quick-start"><img src="assets/setup-config.png" height="32" alt="Use configurator"></a>
 </p>
 
-**Proton MCP** lets an AI assistant search Proton’s developer guides, read API references and quote code examples. It runs locally over stdio and fetches pages from [Proton for Developers](https://developer.proton.me/).
+# Proton MCP
 
-The two documentation tools work without a Proton account. Enable Lumo, Drive or Pass individually for up to seven tools. This is an unofficial [Model Context Protocol](https://modelcontextprotocol.io/) server.
+Proton MCP is an unofficial [Model Context Protocol](https://modelcontextprotocol.io/) server that runs locally over stdio. Your assistant can search and read live guides and API references from [Proton for Developers](https://developer.proton.me/) without a Proton account.
+
+Enable [Lumo, Drive or Pass](#account-integrations) individually for up to [seven tools](#tools).
+
+> Search the Lumo Code docs for “MCP”. Read the guide and show me how to list a server’s tools. Include the source.
+
+The assistant should find [Connect other tools with MCP](https://developer.proton.me/lumo-code/guides/mcp) and return `lumo mcp tools <name>`.
 
 ## Quick start
 
@@ -18,10 +23,9 @@ Install [Node.js 22.12 or later](https://nodejs.org/) with npm. Your MCP client 
 
 **Visual setup** · Download [setup.html](setup.html) using GitHub’s **Download raw file** button and open it locally. Choose a client and services, then copy or download the configuration. The page works offline and uses placeholders or environment variable names for credentials.
 
-**Manual setup** · Choose your client below. Merge the example into your existing settings and restart the client.
+**Manual setup** · Choose your client below or [run from source](#run-from-source). Restart the client after updating its settings.
 
-<details open>
-<summary><strong>MCP JSON</strong></summary>
+### MCP JSON
 
 For clients that read a top-level `mcpServers` object, add the `proton` entry.
 
@@ -36,10 +40,7 @@ For clients that read a top-level `mcpServers` object, add the `proton` entry.
 }
 ```
 
-</details>
-
-<details>
-<summary><strong>Lumo Code</strong></summary>
+### Lumo Code
 
 Register the server and check the available tools in your terminal.
 
@@ -50,10 +51,7 @@ lumo mcp tools proton
 
 For file-based setup, merge the configurator’s Lumo Code output into `~/.lumo/mcp.json`. [Lumo Code guide](https://developer.proton.me/lumo-code/guides/mcp)
 
-</details>
-
-<details>
-<summary><strong>Codex</strong></summary>
+### Codex
 
 Add this table to `~/.codex/config.toml`.
 
@@ -62,14 +60,6 @@ Add this table to `~/.codex/config.toml`.
 command = "npx"
 args = ["-y", "https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz"]
 ```
-
-</details>
-
-### First request
-
-> Search the Lumo Code docs for “MCP”. Read the guide and show me how to list a server’s tools. Include the source.
-
-The assistant should find [Connect other tools with MCP](https://developer.proton.me/lumo-code/guides/mcp) and return `lumo mcp tools <name>`.
 
 ## Tools
 
