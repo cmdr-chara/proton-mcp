@@ -1,10 +1,29 @@
-# proton-mcp
+[![Proton MCP · Developer docs, Lumo, Drive and Pass](assets/cover.jpg)](#quick-start)
 
-Unofficial local [MCP](https://modelcontextprotocol.io/) server for [Proton for Developers](https://developer.proton.me/). It speaks stdio and starts with two public documentation tools. Account integrations are opt-in.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="setup.html">Configurator</a> ·
+  <a href="#tools">Tools</a> ·
+  <a href="#account-integrations">Account integrations</a> ·
+  <a href="#run-from-source">Development</a>
+</p>
+
+**Proton MCP** lets an AI assistant search Proton’s developer guides, read API references and quote code examples. It runs locally over stdio and fetches pages from [Proton for Developers](https://developer.proton.me/).
+
+The two documentation tools work without a Proton account. Enable Lumo, Drive or Pass individually for up to seven tools. This is an unofficial [Model Context Protocol](https://modelcontextprotocol.io/) server.
 
 ## Quick start
 
-Use Node.js 22.12 or newer with npm. Add this server to your MCP client and restart the client.
+Install [Node.js 22.12 or later](https://nodejs.org/) with npm. Your MCP client needs `npx` on its PATH.
+
+**Visual setup** · Download [setup.html](setup.html) using GitHub’s **Download raw file** button and open it locally. Choose a client and services, then copy or download the configuration. The page works offline and uses placeholders or environment variable names for credentials.
+
+**Manual setup** · Choose your client below. Merge the example into your existing settings and restart the client.
+
+<details open>
+<summary><strong>MCP JSON</strong></summary>
+
+For clients that read a top-level `mcpServers` object, add the `proton` entry.
 
 ```json
 {
@@ -17,13 +36,40 @@ Use Node.js 22.12 or newer with npm. Add this server to your MCP client and rest
 }
 ```
 
-In Lumo Code you can register the same command from a terminal.
+</details>
+
+<details>
+<summary><strong>Lumo Code</strong></summary>
+
+Register the server and check the available tools in your terminal.
 
 ```sh
 lumo mcp add proton npx -y https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz
+lumo mcp tools proton
 ```
 
-Try asking “Find the Drive SDK upload guide and show me the example from Proton.”
+For file-based setup, merge the configurator’s Lumo Code output into `~/.lumo/mcp.json`. [Lumo Code guide](https://developer.proton.me/lumo-code/guides/mcp)
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+Add this table to `~/.codex/config.toml`.
+
+```toml
+[mcp_servers.proton]
+command = "npx"
+args = ["-y", "https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz"]
+```
+
+</details>
+
+### First request
+
+> Search the Lumo Code docs for “MCP”. Read the guide and show me how to list a server’s tools. Include the source.
+
+The assistant should find [Connect other tools with MCP](https://developer.proton.me/lumo-code/guides/mcp) and return `lumo mcp tools <name>`.
 
 ## Tools
 
@@ -43,7 +89,9 @@ Both CLI listings accept `query`, `offset` and `limit` (1–100, default 50). Fi
 
 ## Account integrations
 
-Set the following environment variables on the MCP server process for the integrations you want, then restart it. Your MCP client receives the returned data, including file names and Pass titles.
+Set the variables on the server process and restart your client. For Lumo Code and Codex, export the variables referenced by the configurator before starting the client. For generic JSON, replace the placeholders using your client’s secret store.
+
+Your MCP client receives the returned data, including file names and Pass titles.
 
 - **Lumo** · Supply `LUMO_API_KEY` through your client's secret store. Chat sends the supplied messages to Lumo and consumes API credits. The defaults are `lumo-lite` and 2,048 output tokens. [API setup](https://developer.proton.me/lumo-api/guides/get-started)
 - **Drive** · Install `proton-drive` on the client's PATH, run `proton-drive auth login` in your terminal and set `PROTON_MCP_DRIVE=1`. The tools can read metadata across the signed-in account. [Drive CLI setup](https://developer.proton.me/drive-cli/guides/get-started)
