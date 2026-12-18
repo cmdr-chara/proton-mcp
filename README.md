@@ -1,10 +1,10 @@
-[![Proton developer docs for AI agents. Search guides and read code examples in Lumo Code, Codex and other MCP clients.](assets/banner.png)](#quick-start)
+[![Proton developer docs for AI agents. Search guides and read code examples in Lumo Code, Codex and other MCP clients.](assets/readme/banner.png)](#quick-start)
 
 <p>
-  <a href="#lumo-code"><img src="assets/setup-lumo.png" height="32" alt="Set up Lumo Code"></a>
-  <a href="#codex"><img src="assets/setup-codex.png" height="32" alt="Set up Codex"></a>
-  <a href="#mcp-json"><img src="assets/setup-json.png" height="32" alt="Set up MCP JSON"></a>
-  <a href="#quick-start"><img src="assets/setup-config.png" height="32" alt="Use configurator"></a>
+  <a href="#lumo-code"><img src="assets/readme/setup-lumo.png" height="32" alt="Set up Lumo Code"></a>
+  <a href="#codex"><img src="assets/readme/setup-codex.png" height="32" alt="Set up Codex"></a>
+  <a href="#mcp-json"><img src="assets/readme/setup-json.png" height="32" alt="Set up MCP JSON"></a>
+  <a href="#quick-start"><img src="assets/readme/setup-config.png" height="32" alt="Use configurator"></a>
 </p>
 
 # Proton MCP
