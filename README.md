@@ -1,4 +1,4 @@
-[![Proton MCP · Developer docs, Lumo, Drive and Pass](assets/cover.jpg)](#quick-start)
+[![Proton MCP · Developer docs, Lumo, Drive and Pass](assets/banner.png)](#quick-start)
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
