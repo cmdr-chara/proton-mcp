@@ -20,6 +20,8 @@ Install [Node.js 22.12 or later](https://nodejs.org/) with npm. Your MCP client 
 
 **Manual setup** · Choose your client below. Merge the example into your existing settings and restart the client.
 
+npm 12 blocks GitHub archives by default (`EALLOWREMOTE`). The `--allow-remote=root` flag lets this `npx` command fetch the pinned release without changing your npm settings. Older npm versions may warn about the flag but still start the server.
+
 <details open>
 <summary><strong>MCP JSON</strong></summary>
 
@@ -30,7 +32,7 @@ For clients that read a top-level `mcpServers` object, add the `proton` entry.
   "mcpServers": {
     "proton": {
       "command": "npx",
-      "args": ["-y", "https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz"]
+      "args": ["--allow-remote=root", "-y", "https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz"]
     }
   }
 }
@@ -44,7 +46,7 @@ For clients that read a top-level `mcpServers` object, add the `proton` entry.
 Register the server and check the available tools in your terminal.
 
 ```sh
-lumo mcp add proton npx -y https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz
+lumo mcp add proton npx --allow-remote=root -y https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz
 lumo mcp tools proton
 ```
 
@@ -60,7 +62,7 @@ Add this table to `~/.codex/config.toml`.
 ```toml
 [mcp_servers.proton]
 command = "npx"
-args = ["-y", "https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz"]
+args = ["--allow-remote=root", "-y", "https://github.com/cmdr-chara/proton-mcp/archive/refs/tags/v0.1.0.tar.gz"]
 ```
 
 </details>
@@ -96,6 +98,18 @@ Your MCP client receives the returned data, including file names and Pass titles
 - **Lumo** · Supply `LUMO_API_KEY` through your client's secret store. Chat sends the supplied messages to Lumo and consumes API credits. The defaults are `lumo-lite` and 2,048 output tokens. [API setup](https://developer.proton.me/lumo-api/guides/get-started)
 - **Drive** · Install `proton-drive` on the client's PATH, run `proton-drive auth login` in your terminal and set `PROTON_MCP_DRIVE=1`. The tools can read metadata across the signed-in account. [Drive CLI setup](https://developer.proton.me/drive-cli/guides/get-started)
 - **Pass** · Install `pass-cli`, sign in separately and run `pass-cli vault list`. Set `PROTON_MCP_PASS_SHARE_ID` to the chosen vault's share ID. For scoped access, use a viewer agent and pass the same `PROTON_PASS_SESSION_DIR` to the server. Each call supplies `PROTON_PASS_AGENT_REASON` to the CLI. [Pass agent setup](https://developer.proton.me/pass-cli/guides/ai-agents)
+
+### Test your account connection
+
+Enable one service at a time, restart your MCP client and call the matching tool. Use a test file or vault if you don't want your client to receive real names.
+
+| Service | First call | What to expect |
+| --- | --- | --- |
+| Lumo | `lumo_models` with `{}` | A list of models, without sending a chat message |
+| Drive | `drive_list` with `{"path":"/my-files","limit":1}` | Up to one file or folder's metadata from your Drive |
+| Pass | `pass_list_items` with `{"reason":"MCP connection test","limit":1}` | Up to one active item title and its folder from the configured vault |
+
+If the tool isn't listed, check that the variables reach the MCP server process. If Drive or Pass returns an error, check that the CLI is on your client's PATH and that its session works from your terminal. Keep API keys out of chat and version control.
 
 ## Run from source
 
